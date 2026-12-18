@@ -1,0 +1,75 @@
+{
+  "id": "timur",
+  "name": "Timur",
+  "members": [
+    {
+      "id": "timur",
+      "name": "Timur"
+    }
+  ],
+  "monogram": "T",
+  "kind": "music",
+  "defaultLanguage": "ru",
+  "languages": [
+    "ru",
+    "az",
+    "en"
+  ],
+  "siteUrl": "https://timur-website.vercel.app",
+  "publicationApproved": false,
+  "hero": {
+    "src": "/images/artists/timur/hero-baku.jpg",
+    "alt": "Тимур на ночной террасе с видом на Баку",
+    "position": "center center",
+    "mobilePosition": "68% center"
+  },
+  "aboutImage": {
+    "src": "/images/artists/timur/about.jpg",
+    "alt": "Timur",
+    "width": 1200,
+    "height": 1500
+  },
+  "socialLinks": [
+    {
+      "name": "youtube",
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@timurmusic2026"
+    },
+    {
+      "name": "instagram",
+      "label": "Instagram",
+      "href": "https://www.instagram.com/timurmusicoffical/"
+    },
+    {
+      "name": "tiktok",
+      "label": "TikTok",
+      "href": "https://www.tiktok.com/@timurmusicoffical"
+    }
+  ],
+  "theme": {
+    "background": "#0e0f12",
+    "text": "#ece8df",
+    "muted": "#a8a59c",
+    "accent": "#c9a961"
+  },
+  "copy": {
+    "ru": {
+      "displayName": "Тимур",
+      "tagline": "Песни из сердца. Баку — в душе.",
+      "description": "Официальный сайт Тимура. Песни на русском языке о любви, жизни, дружбе и родном Баку. Новые песни каждый день на YouTube.",
+      "biography": "Тимур родился в Баку и живёт в России. Он поёт на русском языке — о любви, семье, дружбе, прожитых годах и родном городе. Новые песни выходят каждый день на официальном YouTube-канале."
+    },
+    "az": {
+      "displayName": "Timur",
+      "tagline": "Qəlbdən gələn mahnılar. Ürəyi Bakıda.",
+      "description": "Timurun rəsmi saytı. Sevgi, həyat, dostluq və doğma Bakı haqqında rus dilində mahnılar. Yeni mahnılar hər gün YouTube-da.",
+      "biography": "Bakılı Timur Rusiyada yaşayır və rus dilində mahnılar oxuyur — sevgi, ailə, dostluq, ötən illər və doğma şəhəri haqqında. Yeni mahnılar hər gün rəsmi YouTube kanalında yayımlanır."
+    },
+    "en": {
+      "displayName": "Timur",
+      "tagline": "Songs from the heart. Baku in the soul.",
+      "description": "The official Timur website. Russian-language songs about love, life, friendship and his home city of Baku. New songs every day on YouTube.",
+      "biography": "Born in Baku and living in Russia, Timur sings in Russian about love, family, friendship, the years gone by and his home city. New songs are released every day on his official YouTube channel."
+    }
+  }
+}

@@ -1,0 +1,96 @@
+name: Sarki ve video yonetimi
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'add: yeni ekle / update: mevcut kaydi duzelt'
+        type: choice
+        required: true
+        default: add
+        options: [add, update]
+      youtube:
+        description: 'YouTube baglantisi (muzik sitelerinde tam sarki)'
+        type: string
+        required: true
+      title:
+        description: 'Sarki / video adi'
+        type: string
+        required: true
+      artist:
+        description: 'Söyleyen / sanatci'
+        type: choice
+        required: true
+        options:
+          - "Timur"
+      duration:
+        description: 'Sure (ornek 3:25 veya 0:16)'
+        type: string
+        required: true
+      publishedAt:
+        description: 'Yayin tarihi YYYY-AA-GG; bilmiyorsan bos birak'
+        type: string
+        required: false
+      cover:
+        description: 'Istege bagli kapak yolu; bos: yenide YouTube, duzeltmede mevcut kapak'
+        type: string
+        required: false
+      preview:
+        description: 'Yalnizca kontrol et; siteye yayimlama'
+        type: boolean
+        default: false
+        required: true
+  push:
+    branches: [main]
+    paths:
+      - '.github/catalog/**'
+      - '.github/workflows/icerik-yonetimi.yml'
+permissions:
+  contents: read
+concurrency:
+  group: catalog-main
+  cancel-in-progress: false
+jobs:
+  catalog:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      statuses: read
+    env:
+      CATALOG_INPUT: ${{ toJSON(inputs) }}
+      CATALOG_PREVIEW: ${{ inputs.preview }}
+      PUBLISH_SITE: 'true'
+      VERCEL_ENV: production
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Katalog ve koruma kontrolleri
+        run: |
+          node --test .github/catalog/manage.test.mjs
+          node .github/catalog/manage.mjs check
+      - name: Formu uygula
+        if: github.event_name == 'workflow_dispatch'
+        run: node .github/catalog/manage.mjs upsert
+      - name: Bagimliliklari kur
+        working-directory: .
+        run: npm ci --no-audit --no-fund
+      - name: Mevcut site kontrolleri
+        working-directory: .
+        run: npm test
+      - name: Yayin oncesi derleme
+        working-directory: .
+        run: npm run build:publish
+      - name: Sayfa ve baglanti kontrolleri
+        working-directory: .
+        run: node scripts/smoke.mjs korney-yeva
+      - name: Kaydet ve otomatik yayin sonucunu bekle
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node .github/catalog/publish.mjs

@@ -1,0 +1,12 @@
+import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { ids } from './validate.mjs';
+const require=createRequire(import.meta.url);
+const [command='dev', id=process.env.ARTIST_ID || JSON.parse(readFileSync('site.json','utf8')).artistId] = process.argv.slice(2);
+if(!['dev','build','publish'].includes(command) || !ids.includes(id)) throw new Error('Use: node scripts/run.mjs dev|build|publish ARTIST_ID');
+const env={...process.env,ARTIST_ID:id,...(command === 'publish' ? {PUBLISH_SITE:'true'} : {})};
+const validation=spawnSync(process.execPath,['scripts/validate.mjs',...(command==='publish'?['--publish']:[])],{env,stdio:'inherit'});
+if(validation.status !== 0) process.exit(validation.status || 1);
+const child=spawnSync(process.execPath,[require.resolve('next/dist/bin/next'),command==='dev'?'dev':'build',...(command==='dev'?['--hostname','0.0.0.0']:[])],{env,stdio:'inherit'});
+process.exit(child.status || (child.error ? 1 : 0));
