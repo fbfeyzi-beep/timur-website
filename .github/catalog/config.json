@@ -2,7 +2,7 @@
   "version": 1,
   "repository": "fbfeyzi-beep/timur-website",
   "name": "Timur",
-  "siteUrl": "https://timur-website.vercel.app/ru",
+  "siteUrl": "https://timurmusic.vercel.app/ru",
   "projectRoot": ".",
   "catalogPath": "artists/timur/songs.json",
   "format": "json",
