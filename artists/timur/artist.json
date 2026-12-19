@@ -16,7 +16,7 @@
     "en"
   ],
   "siteUrl": "https://timur-website.vercel.app",
-  "publicationApproved": false,
+  "publicationApproved": true,
   "hero": {
     "src": "/images/artists/timur/hero-baku.jpg",
     "alt": "Тимур на ночной террасе с видом на Баку",
