@@ -63,6 +63,8 @@
 .linksBtn:active{transform:scale(.98)}
 .linksBtn-youtube{--bg:#c4120c;background:#c4120c;color:#fff}
 .linksBtn-tiktok{--bg:#f1eee7;background:#f1eee7;color:#111}
+.linksBtn-site{border:1px solid rgba(235,234,229,.3);color:var(--text)}
+.linksBtn-site small{color:var(--muted)}
 @media(hover:hover){.linksBtn:hover{filter:brightness(1.07)}}
 .linksSongs{padding:30px 20px 0}
 .linksSongs h2{font-size:26px;margin:0 0 8px}

@@ -38,6 +38,10 @@ export default function LinksPage() {
         {main.map(({ link, note }) => link && <a key={link.name} className={'linksBtn linksBtn-' + link.name} href={link.href} target="_blank" rel="noopener noreferrer">
           <SocialIcon name={link.name}/><span><strong>{link.label}</strong><small>{note}</small></span><i aria-hidden="true">→</i>
         </a>)}
+        <a className="linksBtn linksBtn-site" href={'/' + lang}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>
+          <span><strong>{t.official}</strong><small>timurofficial.com</small></span><i aria-hidden="true">→</i>
+        </a>
       </nav>
       {songs.length > 0 && <section className="linksSongs" aria-labelledby="links-songs">
         <h2 id="links-songs">Песни</h2>
@@ -51,7 +55,6 @@ export default function LinksPage() {
         </li>)}</ul>
       </section>}
       <footer className="linksFoot">
-        <a href={'/' + lang}>{t.official}</a>
         {instagram && <a href={instagram.href} target="_blank" rel="noopener noreferrer">Instagram</a>}
       </footer>
     </main>

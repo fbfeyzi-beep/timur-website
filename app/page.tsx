@@ -6,5 +6,6 @@ export default function Home() {
   if (process.env.STATIC_EXPORT === 'true') {
     return <LocalizedHome params={Promise.resolve({ lang: artist.defaultLanguage })}/>;
   }
-  redirect('/' + artist.defaultLanguage);
+  // Instagram profilindeki kısa adres: düz alan adı bağlantı sayfasını açar.
+  redirect('/links');
 }

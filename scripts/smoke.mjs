@@ -20,7 +20,7 @@ try {
   });
   const origin='http://127.0.0.1:3010';
   const root=await fetch(origin,{redirect:'manual'});
-  assert.equal(root.status,307);assert.equal(root.headers.get('location'),'/'+artist.defaultLanguage);
+  assert.equal(root.status,307);assert.equal(root.headers.get('location'),'/links');
   for(const lang of artist.languages){
     const response=await fetch(origin+'/'+lang);assert.equal(response.status,200);
     const html=await response.text();
