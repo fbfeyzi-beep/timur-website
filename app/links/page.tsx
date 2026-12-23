@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
-import { Fragment } from 'react';
 import Image from 'next/image';
 import SocialIcon from '@/components/SocialIcon';
 import { Artwork } from '@/components/MusicCatalog';
-import { artist, latestRelease, isPublished } from '@/lib/artist';
+import { artist, releases, isPublished } from '@/lib/artist';
 import { uiCopy } from '@/lib/ui-copy';
 
 export const metadata: Metadata = {
-  title: artist.name + ' — Links',
+  title: (artist.copy[artist.defaultLanguage]!.displayName || artist.name) + ' — YouTube, TikTok',
   description: artist.copy[artist.defaultLanguage]!.description,
   robots: { index: false, follow: true },
   openGraph: { title: artist.name, description: artist.copy[artist.defaultLanguage]!.description, siteName: artist.name, type: 'website', url: isPublished ? artist.siteUrl + '/links' : undefined }
@@ -17,26 +16,44 @@ export const metadata: Metadata = {
 export default function LinksPage() {
   const lang = artist.defaultLanguage;
   const t = uiCopy[lang];
-  const video = artist.kind === 'video';
-  const home = '/' + lang;
+  const copy = artist.copy[lang]!;
+  const name = copy.displayName || artist.name;
   const theme = {
     '--bg': artist.theme.background, '--text': artist.theme.text, '--muted': artist.theme.muted, '--gold': artist.theme.accent
   } as CSSProperties;
-  const latestHref = latestRelease?.youtubeUrl || latestRelease?.spotifyUrl;
+  const social = (key: string) => artist.socialLinks.find(item => item.name === key);
+  const main = [
+    { link: social('youtube'), note: 'Полные версии песен' },
+    { link: social('tiktok'), note: 'Короткие видео' }
+  ];
+  const instagram = social('instagram');
+  const songs = releases.filter(release => !release.upcoming).slice(0, 8);
   return <div lang={lang} style={theme} className="artistSite linksPage" data-artist={artist.id}>
     <main className="linksInner">
-      {artist.hero ? <Image className="linksAvatar" src={artist.hero.src} alt={artist.hero.alt} width={112} height={112} unoptimized priority/> : <div className="linksAvatar linksMonogram" aria-hidden="true">{artist.monogram}</div>}
-      <h1>{artist.name.split(' & ').map((part, index) => <Fragment key={part}>{index > 0 && <> <span>&amp;</span> </>}{part}</Fragment>)}</h1>
-      {artist.copy[lang]?.tagline && <p className="linksTagline">{artist.copy[lang]!.tagline}</p>}
-      {latestRelease && latestHref && <a className="linksLatest" href={latestHref} target="_blank" rel="noopener noreferrer">
-        <Artwork release={latestRelease} monogram={artist.monogram} className="linksLatestArt" sizes="72px"/>
-        <span><small>{video ? t.newVideo : t.newMusic}</small><strong>{latestRelease.title}</strong></span>
-        <SocialIcon name={latestRelease.youtubeUrl ? 'youtube' : 'spotify'}/>
-      </a>}
-      <nav className="linksList" aria-label={artist.name}>
-        {artist.socialLinks.map(social => <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer"><SocialIcon name={social.name}/><span>{social.label}</span></a>)}
-        <a className="linksSite" href={home}><span>{(video ? t.allVideos : t.allSongs).replace(/[.。]$/, '')} · {artist.siteUrl?.replace('https://', '')}</span></a>
+      <header className="linksHero">
+        <Image src="/images/artists/timur/links-hero.jpg" alt={artist.hero?.alt || name} width={1080} height={1080} unoptimized priority/>
+        <div className="linksHeroCopy"><h1>{name}</h1><p>{copy.tagline}</p></div>
+      </header>
+      <nav className="linksMain" aria-label={t.stay}>
+        {main.map(({ link, note }) => link && <a key={link.name} className={'linksBtn linksBtn-' + link.name} href={link.href} target="_blank" rel="noopener noreferrer">
+          <SocialIcon name={link.name}/><span><strong>{link.label}</strong><small>{note}</small></span><i aria-hidden="true">→</i>
+        </a>)}
       </nav>
+      {songs.length > 0 && <section className="linksSongs" aria-labelledby="links-songs">
+        <h2 id="links-songs">Песни</h2>
+        <ul>{songs.map((release, index) => <li key={release.videoId || release.title}>
+          <a className="linksSong" href={release.youtubeUrl || release.spotifyUrl} target="_blank" rel="noopener noreferrer" aria-label={release.title + ' — YouTube'}>
+            <Artwork release={release} monogram={artist.monogram} className="linksSongArt" sizes="56px"/>
+            <span><strong>{release.title}</strong><small>{index === 0 ? t.newMusic + ' · ' : ''}{release.duration}</small></span>
+            <SocialIcon name="youtube"/>
+          </a>
+          {release.tiktokUrl && <a className="linksSongAlt" href={release.tiktokUrl} target="_blank" rel="noopener noreferrer" aria-label={release.title + ' — TikTok'}><SocialIcon name="tiktok"/></a>}
+        </li>)}</ul>
+      </section>}
+      <footer className="linksFoot">
+        <a href={'/' + lang}>{t.official}</a>
+        {instagram && <a href={instagram.href} target="_blank" rel="noopener noreferrer">Instagram</a>}
+      </footer>
     </main>
   </div>;
 }

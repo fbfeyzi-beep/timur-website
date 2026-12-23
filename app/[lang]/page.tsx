@@ -63,10 +63,10 @@ export default async function LocalizedHome({ params }: { params: Promise<{ lang
           <p className="eyebrow">{t.official}</p>
           <h1 id="hero-title">{(a.displayName || artist.name).split(' & ').map((part,index) => <Fragment key={part}>{index > 0 && <> <span>&amp;</span> </>}{part}</Fragment>)}</h1>
           {a.tagline && <p className="heroText">{a.tagline}</p>}
-          {hasReleases ? <a className="button primary" href="#music">{video ? t.exploreVideos : t.explore}</a>
-            : youtube ? <a className="button primary" href={youtube.href} target="_blank" rel="noopener noreferrer"><SocialIcon name="youtube"/>{video ? t.watch : t.listen}</a>
-            : hasSocialLinks ? <a className="button primary" href="#follow">{t.stay}</a>
-            : hasAbout ? <a className="button primary" href="#about">{t.about}</a> : null}
+          <div className="heroActions">
+            {hasReleases && <a className="button primary" href="#music">{video ? t.exploreVideos : t.explore}</a>}
+            {artist.socialLinks.filter(s => s.name === 'youtube' || s.name === 'tiktok').map(s => <a key={s.name} className="button heroGhost" href={s.href} target="_blank" rel="noopener noreferrer"><SocialIcon name={s.name}/>{s.label}</a>)}
+          </div>
         </div></div>
       </section>
       {artist.socialLinks.length > 0 && <section className="platformSection" aria-labelledby="platform-title"><div className="container">
